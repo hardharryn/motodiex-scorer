@@ -150,6 +150,52 @@
 		.segmented button[aria-pressed="true"] { background: var(--accent); color: #fff; }
 		.outline-button { background: transparent; border-color: #ffffff26; }
 		.form { color: var(--blue) !important; }
+		.segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; overflow: hidden; border: 1px solid var(--line); }
+		.segmented button { display: grid; gap: 2px; padding: 10px 14px; border-radius: 0; text-align: left; }
+		.segmented button small { color: inherit; opacity: .7; font-size: 10px; font-weight: 500; }
+		.bracket-wrap { display: grid; gap: 16px; min-width: 0; max-width: 100%; }
+		.bracket-wrap > *, #tab-content { min-width: 0; }
+		.bm-head { flex-wrap: nowrap; white-space: nowrap; }
+		.bm-head > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+		.bm-live { overflow: hidden; text-overflow: ellipsis; max-width: 70%; }
+		.bracket-pair::before { border-color: #a78bfa; }
+		.bracket-pair::after { background: #a78bfa; }
+		.bracket-col.mirror .bracket-pair::before { border-color: #a78bfa; }
+		.bracket-section { padding: 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+		.bracket-section-title { display: flex; align-items: center; gap: 9px; margin: 0 0 16px; font-size: 16px; font-weight: 700; }
+		.bracket-section-title::before { content: ""; width: 9px; height: 9px; border-radius: 3px; background: var(--accent); }
+		.bracket-section.third .bracket-section-title::before { background: #f97316; }
+		.bracket-scroll { overflow-x: auto; padding-bottom: 10px; }
+		.bracket-tree { display: flex; align-items: stretch; gap: 34px; width: max-content; min-width: 100%; }
+		.bracket-col { display: flex; flex-direction: column; gap: 14px; width: 240px; }
+		.round-pill { padding: 8px 14px; border: 1px solid #8b5cf655; border-radius: 99px; background: #8b5cf61f; color: #c4b5fd; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-align: center; text-transform: uppercase; }
+		.bracket-col.final .round-pill { border-color: #fbbf2466; background: #fbbf2418; color: var(--gold); }
+		.bracket-col-body { display: flex; flex: 1; flex-direction: column; justify-content: space-around; gap: 16px; }
+		.bm { position: relative; border: 1px solid var(--line); border-radius: 14px; background: #ffffff09; font-size: 12px; }
+		.bm-head { border-radius: 13px 13px 0 0; }
+		.bm-team:last-child { border-radius: 0 0 13px 13px; }
+		.bracket-pair { position: relative; display: flex; flex: 1; flex-direction: column; justify-content: space-around; gap: 12px; padding: 6px 0; }
+		.bracket-pair::before { content: ""; position: absolute; top: 25%; bottom: 25%; right: -17px; width: 17px; border: 2px solid #a78bfa; border-left: 0; border-radius: 0 6px 6px 0; }
+		.bracket-pair::after { content: ""; position: absolute; top: 50%; right: -34px; width: 17px; height: 2px; margin-top: -1px; background: #a78bfa; }
+		.bracket-pair.single::before { top: 50%; bottom: auto; height: 2px; border-width: 2px 0 0; border-radius: 0; }
+		.bracket-col.mirror .bracket-pair::before { right: auto; left: -17px; border: 2px solid #a78bfa; border-right: 0; border-radius: 6px 0 0 6px; }
+		.bracket-col.mirror .bracket-pair::after { right: auto; left: -34px; }
+		.bracket-col.mirror .bracket-pair.single::before { border-width: 2px 0 0; border-radius: 0; }
+		.bracket-col-body { display: flex; flex: 1; flex-direction: column; justify-content: space-around; gap: 0; }
+		.bracket-col:not(.final) .bracket-col-body > .bm { margin: 8px 0; }
+		.bm.done { border-style: dashed; }
+		.bm.live { border: 1.5px solid #ef4444; box-shadow: 0 0 22px #ef444433; }
+		.bm.followed { border-color: var(--accent2); box-shadow: 0 0 0 2px #22d3ee44; }
+		.bm-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; background: #ffffff08; color: var(--muted); font-size: 10px; font-weight: 600; }
+		.bm-live { padding: 2px 8px; border-radius: 99px; background: #ef4444; color: #fff; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 9px; font-weight: 700; white-space: nowrap; }
+		.bm-team { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 10px; border-top: 1px solid var(--line); }
+		.bm-seed { width: 12px; color: var(--muted); font-size: 10px; text-align: center; }
+		.bm-avatar { display: grid; flex: 0 0 26px; height: 26px; place-items: center; border: 1px solid #8b5cf666; border-radius: 8px; background: #8b5cf61f; color: #c4b5fd; font-size: 10px; font-weight: 700; }
+		.bm-name { flex: 1; min-width: 0; overflow: hidden; color: #f4f4f8; font-weight: 600; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+		.bm-score { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14px; font-weight: 700; }
+		.bm-team.winner { background: #22d3ee14; box-shadow: inset 3px 0 var(--accent2); }
+		.bm-team.loser .bm-name, .bm-team.loser .bm-score { color: var(--muted); font-weight: 500; }
+		.bm.live .bm-name { color: #fca5a5; }
 		@media (max-width: 680px) { .group-layout { grid-template-columns: 1fr; } }
 		@media (max-width: 520px) { main { width: min(100% - 20px, 1120px); padding-top: 12px; } .tournament-hero { padding: 16px; } .tab-button { min-width: 92px; padding: 10px 11px; } .court-card { padding: 13px; border-radius: 18px; } .court-name { font-size: 16px; } .filter-panel { grid-template-columns: 1fr; } .bracket-options { grid-column: auto; } }
 	</style>
@@ -188,7 +234,7 @@
 		let refreshing = false;
 		let lastRenderKey = '';
 		let tournamentData = null;
-		let activeTab = 'live';
+		let activeTab = ['live', 'groups', 'bracket', 'matches', 'standings', 'teams'].includes(new URLSearchParams(window.location.search).get('tab')) ? new URLSearchParams(window.location.search).get('tab') : 'live';
 		let bracketLayout = 'full';
 
 		function node(tag, className, text) {
@@ -319,7 +365,7 @@
 
 		function tickTimers() {
 			document.querySelectorAll('[data-started]').forEach(element => {
-				element.textContent = `Live ${formatElapsed(Number(element.dataset.started))}`;
+				element.textContent = `${element.dataset.prefix || 'Live '}${formatElapsed(Number(element.dataset.started))}`;
 			});
 		}
 
@@ -601,42 +647,212 @@
 			tabContent.replaceChildren(panel);
 		}
 
+		function projectedBracket(tournament) {
+			const groups = groupNames(tournament);
+			const entryCount = (Array.isArray(tournament.entries) ? tournament.entries : []).length;
+			const qualifiers = groups.length > 1 ? groups.length * 2 : Math.min(4, entryCount);
+			let size = 2;
+			while (size * 2 <= qualifiers) size *= 2;
+			if (qualifiers < 2) return null;
+
+			const slots = [];
+			const label = (group, rank) => groups.length > 1 ? `${group} #${rank}` : `Group A #${rank}`;
+			for (let rank = 1; slots.length < size; rank++) {
+				const ordered = rank % 2 ? groups : [...groups].reverse();
+				for (const group of (groups.length ? ordered : ['Group A'])) if (slots.length < size) slots.push(label(group, rank));
+			}
+
+			const seedOrder = count => {
+				let order = [1];
+				while (order.length < count) order = order.flatMap(seed => [seed, order.length * 2 + 1 - seed]);
+				return order;
+			};
+			const entries = new Map();
+			const placeholder = (id, name, seed) => {
+				entries.set(id, { id, name, seed });
+				return id;
+			};
+			const matches = [];
+			let current = [];
+			const order = seedOrder(size);
+			for (let index = 0; index < order.length; index += 2) {
+				const ids = [order[index], order[index + 1]].map(seed => placeholder(`seed-${seed}`, slots[seed - 1], seed));
+				current.push(ids);
+			}
+			const titles = new Map([[2, 'Final'], [4, 'Semifinal'], [8, 'Quarterfinal']]);
+			let round = 1;
+			let counter = 1;
+			while (current.length >= 1) {
+				const next = [];
+				const ids = [];
+				current.forEach((pair, index) => {
+					const id = `P${counter++}`;
+					ids.push(id);
+					matches.push({ id, round, bracket: 'playoff', projected: true, status: 'scheduled', label: titles.get(current.length * 2) || `Round ${round}`, entryIds: pair });
+				});
+				if (current.length === 1) break;
+				for (let index = 0; index < ids.length; index += 2) {
+					next.push([ids[index], ids[index + 1]].map(id => placeholder(`win-${id}`, `Winner of ${id}`, '')));
+				}
+				current = next;
+				round++;
+			}
+			if (size >= 4) {
+				const semis = matches.filter(match => match.round === round - 1);
+				matches.push({ id: 'P-third', round: round, bracket: 'third', projected: true, status: 'scheduled', label: 'Third place', entryIds: semis.map(match => placeholder(`lose-${match.id}`, `Loser of ${match.id}`, '')) });
+			}
+			return { matches, entries };
+		}
+
 		function renderBracketMatches() {
 			const tournament = tournamentData;
 			const list = tabContent.querySelector('#bracket-list');
 			if (!list) return;
-			const matches = matchesFor(tournament).filter(match => !isGroupMatch(match));
+			let matches = matchesFor(tournament).filter(match => !isGroupMatch(match));
+			let entries = entryMap(tournament);
+			let projected = false;
+			if (!matches.length) {
+				const projection = projectedBracket(tournament);
+				if (projection) {
+					matches = projection.matches;
+					entries = projection.entries;
+					projected = true;
+				}
+			}
 			const search = tabContent.querySelector('#bracket-search')?.value.trim().toLowerCase() || '';
 			const round = tabContent.querySelector('#round-filter')?.value || '';
 			const followedEntry = tabContent.querySelector('#follow-team')?.value || '';
-			const entries = entryMap(tournament);
 			const filtered = matches.filter(match => {
 				if (round && String(match.round || 1) !== round) return false;
-				if (followedEntry && !(match.entryIds || []).some(id => String(id) === followedEntry)) return false;
 				if (search) {
 					const text = [match.id, ...matchEntries(match, entries).map(entryLabel)].join(' ').toLowerCase();
 					if (!text.includes(search)) return false;
 				}
 				return true;
 			});
-			list.className = `bracket-rounds ${bracketLayout}`;
+			list.className = 'bracket-wrap';
 			list.replaceChildren();
 			if (!filtered.length) {
 				list.append(node('div', 'empty', matches.length ? 'No bracket matches match those filters.' : 'The playoff bracket fills when group play is complete. Follow the race on the Groups tab.'));
 				return;
 			}
 			const byRound = new Map();
-			filtered.forEach(match => {
+			filtered.filter(match => !isThirdPlace(match)).forEach(match => {
 				const label = String(match.round || 1);
 				if (!byRound.has(label)) byRound.set(label, []);
 				byRound.get(label).push(match);
 			});
-			[...byRound.entries()].sort((a, b) => Number(a[0]) - Number(b[0])).forEach(([roundNumber, roundMatches]) => {
-				const column = node('section', 'bracket-round-column');
-				column.append(node('h3', '', `Round ${roundNumber}`));
-				roundMatches.forEach(match => column.append(createMatchRow(match, tournament, entries)));
-				list.append(column);
-			});
+			const allRounds = [...new Set(matches.filter(match => !isThirdPlace(match)).map(match => Number(match.round || 1)))].sort((a, b) => a - b);
+			const roundTitle = value => {
+				const fromEnd = allRounds.length - allRounds.indexOf(Number(value));
+				return ['Round ' + value, 'Final', 'Semifinal', 'Quarterfinal'][fromEnd] || `Round ${value}`;
+			};
+			const followed = followedEntry;
+			const column = (roundNumber, roundMatches, final, mirror) => {
+				const col = node('section', `bracket-col${final ? ' final' : ''}${mirror ? ' mirror' : ''}`);
+				col.append(node('div', 'round-pill', roundTitle(roundNumber)));
+				const body = node('div', 'bracket-col-body');
+				if (final) {
+					roundMatches.forEach(match => body.append(createBracketCard(match, tournament, entries, followed)));
+				} else {
+					for (let index = 0; index < roundMatches.length; index += 2) {
+						const pair = node('div', `bracket-pair${index + 1 >= roundMatches.length ? ' single' : ''}`);
+						roundMatches.slice(index, index + 2).forEach(match => pair.append(createBracketCard(match, tournament, entries, followed)));
+						body.append(pair);
+					}
+				}
+				col.append(body);
+				return col;
+			};
+			const ordered = [...byRound.entries()].sort((a, b) => Number(a[0]) - Number(b[0]));
+			const tree = node('div', 'bracket-tree');
+			if (bracketLayout === 'full' && ordered.length > 1) {
+				const left = [];
+				const right = [];
+				ordered.slice(0, -1).forEach(([roundNumber, roundMatches]) => {
+					const half = Math.ceil(roundMatches.length / 2);
+					left.push(column(roundNumber, roundMatches.slice(0, half)));
+					right.unshift(column(roundNumber, roundMatches.slice(half), false, true));
+				});
+				const [finalRound, finalMatches] = ordered[ordered.length - 1];
+				tree.append(...left, column(finalRound, finalMatches, true), ...right);
+			} else {
+				ordered.forEach(([roundNumber, roundMatches], index) => tree.append(column(roundNumber, roundMatches, index === ordered.length - 1)));
+			}
+			const section = node('section', 'bracket-section');
+			section.append(node('h3', 'bracket-section-title', projected ? 'Projected bracket' : 'Bracket'));
+			if (projected) section.append(node('p', 'panel-note projected-note', 'Placeholders based on group standings. Real matches replace these when group play ends.'));
+			const scroll = node('div', 'bracket-scroll');
+			scroll.append(tree);
+			section.append(scroll);
+			list.append(section);
+
+			const third = filtered.filter(isThirdPlace);
+			if (third.length) {
+				const thirdSection = node('section', 'bracket-section third');
+				thirdSection.append(node('h3', 'bracket-section-title', 'Third-place match'));
+				const thirdScroll = node('div', 'bracket-scroll');
+				const thirdTree = node('div', 'bracket-tree');
+				const col = node('section', 'bracket-col');
+				col.append(node('div', 'round-pill', 'Third-place match'));
+				const body = node('div', 'bracket-col-body');
+				third.forEach(match => body.append(createBracketCard(match, tournament, entries, followed)));
+				col.append(body);
+				thirdTree.append(col);
+				thirdScroll.append(thirdTree);
+				thirdSection.append(thirdScroll);
+				list.append(thirdSection);
+			}
+		}
+
+		function isThirdPlace(match) {
+			return /third|bronze|3rd/i.test(`${match.bracket || ''} ${match.id || ''} ${match.label || ''}`);
+		}
+
+		function initials(entry) {
+			const label = entryLabel(entry);
+			const parts = label.split(/[\s\-&/]+/).filter(Boolean);
+			return (parts.length > 1 ? parts[0][0] + parts[1][0] : label.slice(0, 2)).toUpperCase();
+		}
+
+		function createBracketCard(match, tournament, entries, followed) {
+			const live = match.status === 'playing';
+			const done = isComplete(match);
+			const card = node('article', `bm${live ? ' live' : ''}${done ? ' done' : ''}`);
+			const ids = Array.isArray(match.entryIds) ? match.entryIds : [];
+			if (followed && ids.some(id => String(id) === followed)) card.classList.add('followed');
+			const head = node('div', 'bm-head');
+			head.append(node('span', '', match.label || `Match ${String(match.id).slice(-4)}`));
+			if (live) {
+				const start = matchStartTime(match);
+				const pill = node('span', 'bm-live', `Live · ${match.courtId ? courtName(tournament, match.courtId) : 'Court'} · ${formatElapsed(start)}`);
+				pill.dataset.started = String(start);
+				pill.dataset.prefix = `Live · ${match.courtId ? courtName(tournament, match.courtId) : 'Court'} · `;
+				head.append(pill);
+			} else {
+				head.append(node('span', 'bm-status', match.projected ? 'Projected' : done ? '✓ Final' : statusLabel(match)));
+			}
+			card.append(head);
+
+			const games = done ? (match.result?.games || []) : [];
+			const live_ = live ? currentScores(tournament, match) : null;
+			const totals = live_ || (games.length > 1
+				? [games.filter(g => g.a > g.b).length, games.filter(g => g.b > g.a).length]
+				: games.length ? [games[0].a, games[0].b] : null);
+			for (let side = 0; side < 2; side++) {
+				const entry = entries.get(ids[side]);
+				const row = node('div', 'bm-team');
+				const won = done && totals && totals[side] > totals[1 - side];
+				if (won) row.classList.add('winner');
+				else if (done && totals) row.classList.add('loser');
+				const seed = entry?.seed ?? entry?.seedNumber;
+				row.append(node('span', 'bm-seed', seed ?? ''));
+				row.append(node('span', 'bm-avatar', entry ? initials(entry) : '?'));
+				row.append(node('span', 'bm-name', entryLabel(entry)));
+				if (totals) row.append(node('span', 'bm-score', String(totals[side])));
+				card.append(row);
+			}
+			return card;
 		}
 
 		function renderBracket() {
@@ -679,8 +895,9 @@
 			const layoutLabel = node('label', '');
 			layoutLabel.append(node('span', '', 'Bracket layout'));
 			const segmented = node('div', 'segmented');
-			for (const [value, label] of [['full', 'Full bracket'], ['half', 'Half bracket']]) {
-				const button = node('button', 'layout-toggle', label);
+			for (const [value, label, hint] of [['full', 'Full bracket', 'Two sides meet in the middle'], ['half', 'Half bracket', 'All rounds flow in one direction']]) {
+				const button = node('button', 'layout-toggle');
+				button.append(node('strong', '', label), node('small', '', hint));
 				button.type = 'button';
 				button.dataset.layout = value;
 				button.setAttribute('aria-pressed', bracketLayout === value ? 'true' : 'false');
@@ -690,7 +907,7 @@
 			options.append(layoutLabel);
 
 			const followLabel = node('label', '');
-			followLabel.append(node('span', '', 'Follow a team'));
+			followLabel.append(node('span', '', 'Follow a player'));
 			const follow = node('select', '');
 			follow.id = 'follow-team';
 			const nobody = document.createElement('option');
@@ -712,7 +929,7 @@
 			options.append(jump);
 			filters.append(options);
 			panel.append(filters);
-			const list = node('div', 'bracket-rounds full');
+			const list = node('div', 'bracket-wrap');
 			list.id = 'bracket-list';
 			panel.append(list);
 			tabContent.replaceChildren(panel);
@@ -853,6 +1070,7 @@
 			if (event.target.closest('#jump-to-live')) selectTab('live');
 		});
 
+		tabs.querySelectorAll('[role="tab"]').forEach(tab => tab.setAttribute('aria-selected', tab.dataset.tab === activeTab ? 'true' : 'false'));
 		refresh();
 		window.setInterval(refresh, REFRESH_INTERVAL);
 		window.setInterval(tickTimers, 1000);
