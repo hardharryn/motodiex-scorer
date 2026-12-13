@@ -214,7 +214,7 @@
 				const teamB = overlayCourt.teams[1];
 				const courtLabel = /^court\b/i.test(overlayCourt.name) ? overlayCourt.name : `Court ${overlayCourt.name}`;
 				byId('overlay-court').textContent = state.tournament
-					? [state.tournament.name, overlayCourt.round ? `Round ${overlayCourt.round}` : '', courtLabel].filter(Boolean).join(' | ')
+					? [state.tournament.name, courtLabel].filter(Boolean).join(' | ')
 					: overlayCourt.name;
 				byId('overlay-name-a').textContent = teamA?.names?.join(' ') || 'TBD';
 				byId('overlay-name-b').textContent = teamB?.names?.join(' ') || 'TBD';
