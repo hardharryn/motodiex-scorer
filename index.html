@@ -12,6 +12,7 @@
 		.wrap { min-height: 66px; display: flex; flex-direction: column; }
 		.broadcast-wrap { width: 100%; overflow: hidden; }
 		.court-title { padding: 4px 10px; background: var(--side-color, #02030f); color: #ffffff; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-bottom: 1px solid #ffffff2e; }
+		body:not(.v1-mode) .court-title { text-align: center; }
 		.broadcast { width: 100%; height: 66px; display: grid; grid-template-columns: minmax(0, 44%) 118px minmax(0, 56%) 4px; background: var(--side-color, #02030f); color: #ffffff; font-family: 'DM Sans', sans-serif; overflow: hidden; box-shadow: 0 2px 12px #00000055; }
 		.team-side { display: flex; align-items: center; min-width: 0; height: 66px; }
 		.team-side.left { background: var(--left-color, var(--side-color, #02030f)); box-shadow: inset 0 1px 0 #ffffff66, inset 0 -3px 6px #00000055; }
