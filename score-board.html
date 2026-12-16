@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dink Pro Scorer - Score Board</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; background: #0f172a; color: #f1f5f9; padding: 16px; }
+  h1 { text-align: center; margin: 0 0 16px; }
+  .board { display: flex; gap: 16px; max-width: 800px; margin: 0 auto 16px; }
+  .team { flex: 1; background: #1e293b; border-radius: 12px; padding: 16px; text-align: center; border: 3px solid transparent; }
+  .team.serving { border-color: #22c55e; }
+  .team input { width: 100%; padding: 8px; font-size: 18px; text-align: center; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: inherit; }
+  .score { font-size: 72px; font-weight: bold; margin: 12px 0; }
+  .serve { font-size: 14px; color: #22c55e; height: 18px; }
+  button { padding: 10px 16px; font-size: 16px; border: 0; border-radius: 8px; cursor: pointer; background: #22c55e; color: #052e16; font-weight: bold; margin: 4px; }
+  button.secondary { background: #475569; color: #fff; }
+  .actions { text-align: center; margin-bottom: 16px; }
+  .sheet { max-width: 800px; margin: 0 auto; background: #1e293b; border-radius: 12px; padding: 16px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 8px; border-bottom: 1px solid #334155; text-align: center; }
+</style>
+</head>
+<body>
+<h1>Dink Pro Scorer</h1>
+
+<div class="board">
+  <div class="team serving" id="team0">
+    <input id="name0" value="Team A" oninput="renderSheet()">
+    <div class="score" id="score0">0</div>
+    <div class="serve" id="serve0">● Serving</div>
+  </div>
+  <div class="team" id="team1">
+    <input id="name1" value="Team B" oninput="renderSheet()">
+    <div class="score" id="score1">0</div>
+    <div class="serve" id="serve1"></div>
+  </div>
+</div>
+
+<div class="actions">
+  <button onclick="sideOut()">Side Out (+1 Server)</button>
+  <button class="secondary" onclick="undo()">Undo</button>
+  <button class="secondary" onclick="resetGame()">Reset</button>
+</div>
+
+<div class="sheet">
+  <h2>Score Sheet</h2>
+  <table>
+    <thead><tr><th>#</th><th id="h0"></th><th id="h1"></th><th>Server</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+
+<script>
+  let scores = [0, 0], server = 0, history = [];
+
+  function sideOut() {
+    history.push({ scores: [...scores], server });
+    scores[server]++;
+    server = 1 - server;
+    render();
+  }
+  function undo() {
+    const h = history.pop();
+    if (!h) return;
+    scores = h.scores; server = h.server;
+    render();
+  }
+  function resetGame() {
+    scores = [0, 0]; server = 0; history = [];
+    render();
+  }
+  function name(i) { return document.getElementById('name' + i).value || 'Team ' + (i ? 'B' : 'A'); }
+  function renderSheet() {
+    document.getElementById('h0').textContent = name(0);
+    document.getElementById('h1').textContent = name(1);
+    const rows = document.getElementById('rows');
+    rows.innerHTML = '';
+    history.forEach((h, i) => {
+      const s = [...h.scores];
+      s[h.server]++;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${i + 1}</td><td>${s[0]}</td><td>${s[1]}</td><td></td>`;
+      tr.lastChild.textContent = name(h.server);
+      rows.appendChild(tr);
+    });
+  }
+  function render() {
+    for (let i = 0; i < 2; i++) {
+      document.getElementById('score' + i).textContent = scores[i];
+      document.getElementById('team' + i).classList.toggle('serving', server === i);
+      document.getElementById('serve' + i).textContent = server === i ? '● Serving' : '';
+    }
+    renderSheet();
+  }
+  render();
+</script>
+</body>
+</html>

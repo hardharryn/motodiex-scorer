@@ -13,21 +13,32 @@
 		.broadcast-wrap { width: 100%; overflow: hidden; }
 		.court-title { padding: 4px 10px; background: var(--side-color, #02030f); color: #ffffff; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-bottom: 1px solid #ffffff2e; }
 		.broadcast { width: 100%; height: 66px; display: grid; grid-template-columns: minmax(0, 44%) 118px minmax(0, 56%) 4px; background: var(--side-color, #02030f); color: #ffffff; font-family: 'DM Sans', sans-serif; overflow: hidden; box-shadow: 0 2px 12px #00000055; }
-		.team-side { display: flex; align-items: center; min-width: 0; height: 66px; background: var(--side-color, #02030f); }
+		.team-side { display: flex; align-items: center; min-width: 0; height: 66px; }
+		.team-side.left { background: var(--left-color, var(--side-color, #02030f)); box-shadow: inset 0 1px 0 #ffffff66, inset 0 -3px 6px #00000055; }
+		.team-side.right { background: var(--right-color, var(--side-color, #02030f)); box-shadow: inset 0 1px 0 #ffffff66, inset 0 -3px 6px #00000055; }
 		.team-side.left { padding: 0 18px 0 10px; }
 		.team-side.right { justify-content: flex-end; padding: 0 10px 0 18px; text-align: right; }
-		.team-name { min-width: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 20px; line-height: 1; font-weight: 700; letter-spacing: .3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; }
+		.team-name { min-width: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: var(--team-name-size, 20px); line-height: 1; font-weight: 700; letter-spacing: .3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; }
 		.team-name.right-name { margin-left: 8px; }
-		.score-side { display: flex; align-items: center; justify-content: center; height: 66px; background: #ffffff; color: #000000; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 38px; font-weight: 700; line-height: 1; letter-spacing: 5px; font-variant-numeric: tabular-nums; }
+		.score-side { display: flex; align-items: center; justify-content: center; height: 66px; background: #ffffff; color: #000000; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 38px; font-weight: 700; line-height: 1; letter-spacing: 5px; font-variant-numeric: tabular-nums; perspective: 500px; }
+		.score-side > span:not(.score-divider) { display: inline-block; text-shadow: 1px 1px 0 #b5b5b5, 2px 2px 0 #888888, 3px 3px 0 #5f5f5f; }
 		.score-divider { color: #000000; margin: 0 4px 0 -1px; letter-spacing: 0; }
-		.broadcast-accent { height: 66px; background: var(--side-color, #02030f); }
+		.broadcast-accent { height: 66px; background: var(--right-color, var(--side-color, #02030f)); box-shadow: inset 0 1px 0 #ffffff66, inset 0 -3px 6px #00000055; }
 		.v1 { display: none; height: 66px; background: var(--side-color, linear-gradient(180deg, #3f5079 0%, #2f3c60 100%)); color: #ffffff; font-family: 'DM Sans', sans-serif; box-shadow: 0 2px 12px #00000055; }
 		body.v1-mode .v1 { display: grid; grid-template-rows: 1fr 1fr; }
 		body.v1-mode .broadcast { display: none; }
-		.v1-row { display: grid; grid-template-columns: minmax(0, 1fr) 46px; align-items: center; min-width: 0; padding-left: 10px; }
+		.v1-row { display: grid; grid-template-columns: minmax(0, 1fr) 46px; align-items: center; min-width: 0; padding-left: 10px; box-shadow: inset 0 1px 0 #ffffff55, inset 0 -2px 4px #00000044; }
+		.v1-row:first-child { background: var(--left-color, transparent); }
+		.v1-row:last-child { background: var(--right-color, transparent); }
 		.v1-row + .v1-row { border-top: 1px solid #ffffff2e; }
-		.v1-name { min-width: 0; font-size: 13px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-		.v1-score { height: 100%; display: grid; place-items: center; background: #00000033; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 28px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+		.v1-name { min-width: 0; font-size: var(--v1-name-size, 13px); font-weight: 600; letter-spacing: .6px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		.v1-score { height: 100%; display: grid; place-items: center; background: #00000033; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 28px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; perspective: 500px; text-shadow: 1px 1px 0 #00000077, 2px 2px 0 #00000055; }
+		.score-change { animation: score-flip .65s cubic-bezier(.2, .75, .25, 1); transform-origin: center; backface-visibility: hidden; }
+		@keyframes score-flip {
+			0% { opacity: .25; transform: rotateX(-75deg) translateY(-.18em) scale(.82); }
+			65% { opacity: 1; transform: rotateX(12deg) translateY(.03em) scale(1.08); }
+			100% { transform: rotateX(0) translateY(0) scale(1); }
+		}
 		#courts { display: none; }
 		.court { display: grid; grid-template-rows: auto repeat(2, minmax(110px, 1fr)); background: var(--paper); min-width: 0; border-bottom: 1px solid var(--line); animation: enter .25s ease-out; }
 		.court-heading { padding: 20px 32px; border-bottom: 1px solid var(--line); }
@@ -41,8 +52,11 @@
 		#notice[hidden] { display: none; }
 		.empty { grid-column: 1 / -1; padding: 46px 0; color: var(--muted); border-block: 1px solid var(--line); }
 		@keyframes enter { from { opacity: 0; } to { opacity: 1; } }
-		@media (prefers-reduced-motion: reduce) { .court { animation: none; } }
-		@media (max-width: 660px) { .court-heading { padding: 16px 20px; } h3 { font-size: 20px; } .team { padding: 20px; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(64px, auto); } .names { font-size: 22px; } .score { font-size: 64px; } .broadcast { grid-template-columns: minmax(0, 42%) 92px minmax(0, 58%) 3px; } .team-side.left { padding-left: 6px; } .team-side.right { padding-right: 6px; } .team-name { font-size: 16px; } .score-side { font-size: 31px; letter-spacing: 3px; } }
+		@media (prefers-reduced-motion: reduce) { .court, .score-change { animation: none; } }
+		@media (max-width: 660px) { .court-heading { padding: 16px 20px; } h3 { font-size: 20px; } .team { padding: 20px; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(64px, auto); } .names { font-size: 22px; } .score { font-size: 64px; } .broadcast { grid-template-columns: minmax(0, 42%) 92px minmax(0, 58%) 3px; } .team-side.left { padding-left: 6px; } .team-side.right { padding-right: 6px; } .team-name { font-size: var(--team-name-mobile-size, 16px); } .score-side { font-size: 31px; letter-spacing: 3px; } }
+		body.hide-score .broadcast { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 4px; }
+		body.hide-score .score-side, body.hide-score .v1-score { display: none; }
+		body.hide-score .v1-row { grid-template-columns: minmax(0, 1fr); }
 	</style>
 </head>
 <body>
@@ -79,8 +93,14 @@
 		const selectedCourt = parameters.get('court');
 		const background = parameters.get('bg');
 		if (parameters.get('v') === '1') document.body.classList.add('v1-mode');
+		const scoreSetting = parameters.get('score');
+		if (scoreSetting?.toLowerCase() === 'false') document.body.classList.add('hide-score');
 		const sideColor = parameters.get('color');
-		if (sideColor) {
+		if (sideColor?.toLowerCase() === 'colorful') {
+			document.documentElement.style.setProperty('--left-color', 'linear-gradient(145deg, #ff5555 0%, #d71920 48%, #8f0711 100%)');
+			document.documentElement.style.setProperty('--right-color', 'linear-gradient(145deg, #4aa3ff 0%, #1769c2 48%, #083b83 100%)');
+			document.documentElement.style.setProperty('--paper', 'transparent');
+		} else if (sideColor) {
 			const color = /^(?:[\da-f]{3}|[\da-f]{4}|[\da-f]{6}|[\da-f]{8})$/i.test(sideColor) ? `#${sideColor}` : sideColor;
 			if (CSS.supports('color', color)) document.documentElement.style.setProperty('--side-color', color);
 		}
@@ -124,6 +144,16 @@
 			node.className = className;
 			if (text !== undefined) node.textContent = text;
 			return node;
+		}
+
+		function updateScore(id, value) {
+			const node = byId(id);
+			const text = String(value ?? '0');
+			if (node.textContent === text) return;
+			node.textContent = text;
+			node.classList.remove('score-change');
+			void node.offsetWidth;
+			node.classList.add('score-change');
 		}
 
 		function readCode(value) {
@@ -218,12 +248,12 @@
 					: overlayCourt.name;
 				byId('overlay-name-a').textContent = teamA?.names?.join(' ') || 'TBD';
 				byId('overlay-name-b').textContent = teamB?.names?.join(' ') || 'TBD';
-				byId('overlay-score-a').textContent = teamA?.score ?? '0';
-				byId('overlay-score-b').textContent = teamB?.score ?? '0';
+				updateScore('overlay-score-a', teamA?.score);
+				updateScore('overlay-score-b', teamB?.score);
 				byId('v1-name-a').textContent = byId('overlay-name-a').textContent;
 				byId('v1-name-b').textContent = byId('overlay-name-b').textContent;
-				byId('v1-score-a').textContent = byId('overlay-score-a').textContent;
-				byId('v1-score-b').textContent = byId('overlay-score-b').textContent;
+				updateScore('v1-score-a', byId('overlay-score-a').textContent);
+				updateScore('v1-score-b', byId('overlay-score-b').textContent);
 			}
 			const view = JSON.stringify({ courts, name: state.orgName, status: data.status });
 			if (view !== lastView) {
@@ -300,6 +330,19 @@
 			console.log('activeCode', activeCode);	
 
 			if (selectedCourt !== null && !/^[1-9]\d*$/.test(selectedCourt)) throw new Error('The court parameter must be a positive court number.');
+			if (scoreSetting !== null && !['true', 'false'].includes(scoreSetting.toLowerCase())) {
+				throw new Error('The score parameter must be true or false.');
+			}
+			const textSize = parameters.get('text-size');
+			if (textSize !== null) {
+				const scale = Number(textSize);
+				if (!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(textSize) || !Number.isFinite(scale) || scale < 0.5 || scale > 3) {
+					throw new Error('The text-size parameter must be a scale from 0.5 to 3.');
+				}
+				document.documentElement.style.setProperty('--team-name-size', `${20 * scale}px`);
+				document.documentElement.style.setProperty('--team-name-mobile-size', `${16 * scale}px`);
+				document.documentElement.style.setProperty('--v1-name-size', `${13 * scale}px`);
+			}
 			window.addEventListener('online', refresh);
 			refresh();
 		} catch (error) {

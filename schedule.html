@@ -149,6 +149,7 @@
 		.filter-panel input, .filter-panel select, .segmented { background: #ffffff0a; border-color: var(--line); color: #f4f4f8; }
 		.segmented button[aria-pressed="true"] { background: var(--accent); color: #fff; }
 		.outline-button { background: transparent; border-color: #ffffff26; }
+		.overlay-button { margin-top: 12px; }
 		.form { color: var(--blue) !important; }
 		.segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; overflow: hidden; border: 1px solid var(--line); }
 		.segmented button { display: grid; gap: 2px; padding: 10px 14px; border-radius: 0; text-align: left; }
@@ -419,6 +420,10 @@
 			}
 			matchup.append(node('span', 'versus', 'VS'));
 			card.append(matchup);
+			const overlayButton = node('button', 'outline-button overlay-button', 'Share score overlay');
+			overlayButton.type = 'button';
+			overlayButton.dataset.overlayCourt = String(courtIndex + 1);
+			card.append(overlayButton);
 			return card;
 		}
 
@@ -1058,7 +1063,38 @@
 			if (event.target.id === 'round-filter' || event.target.id === 'follow-team') renderBracketMatches();
 		});
 
-		tabContent.addEventListener('click', event => {
+		tabContent.addEventListener('click', async event => {
+			const overlayButton = event.target.closest('.overlay-button');
+			if (overlayButton) {
+				const overlayUrl = new URL('index.html', window.location.href);
+				overlayUrl.searchParams.set('code', code);
+				overlayUrl.searchParams.set('court', overlayButton.dataset.overlayCourt);
+				overlayUrl.searchParams.set('color', 'colorful');
+				window.open(overlayUrl.href, '_blank', 'noopener,noreferrer');
+				try {
+					if (navigator.share) {
+						await navigator.share({ title: 'Live score overlay', url: overlayUrl.href });
+					} else {
+						await navigator.clipboard.writeText(overlayUrl.href);
+						notice.textContent = 'Score overlay link copied to clipboard.';
+						notice.hidden = false;
+					}
+				} catch (error) {
+					if (error.name === 'AbortError') return;
+					if (navigator.clipboard?.writeText) {
+						try {
+							await navigator.clipboard.writeText(overlayUrl.href);
+							notice.textContent = 'Score overlay link copied to clipboard.';
+						} catch (copyError) {
+							notice.textContent = `Unable to copy the score overlay link: ${copyError.message}. Link: ${overlayUrl.href}`;
+						}
+					} else {
+						notice.textContent = `Unable to share the score overlay link. Link: ${overlayUrl.href}`;
+					}
+					notice.hidden = false;
+				}
+				return;
+			}
 			const layoutButton = event.target.closest('.layout-toggle');
 			if (layoutButton) {
 				bracketLayout = layoutButton.dataset.layout;
